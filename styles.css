@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+/* Modern dark theme with charcoal background and grouped grid items */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Nunito',Arial, sans-serif;
+}
+
+body {
+  background-color: #2c2c2c; /* Dark charcoal */
+  color: #faf0e6; /* Warm white */
+  padding: 2rem;
+}
+
+p {
+  margin: 2rem 0;
+}
+
+.main-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #faf0e6; /* Warm white */
+}
+
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* Gap between rows */
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* Force 4 columns for alignment */
+  background-color: #3a3a3a; /* Slightly lighter charcoal */
+  border-radius: 12px; /* Rounded corners */
+  overflow: hidden; /* Ensure rounded corners work */
+  position: relative; /* For pseudo-elements */
+  min-height: 300px; /* Fixed minimum height for uniform rows */
+}
+
+.grid-row::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 25%; /* Position for first separator */
+  width: 1px;
+  height: 100%;
+  background-color: #4a4a4a; /* Slightly lighter grey */
+}
+
+.grid-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%; /* Position for second separator */
+  width: 1px;
+  height: 100%;
+  background-color: #4a4a4a; /* Slightly lighter grey */
+}
+
+.grid-row .grid-item:nth-child(3)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0%; /* Position for third separator */
+  width: 1px;
+  height: 100%;
+  background-color: #4a4a4a; /* Slightly lighter grey */
+}
+
+.grid-item {
+  background: transparent; /* Transparent to show row background */
+  padding: 1rem;
+  position: relative; /* For z-index stacking */
+  z-index: 1; /* Above separators */
+
+  /* chatGPT's fix for the button position */
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-item button {
+  margin-top: auto;
+}
+
+.grid-item h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #faf0e6; /* Warm white */
+}
+
+.grid-item input {
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  background-color: #4a4a4a; /* Match button color */
+  color: #faf0e6; /* Warm white */
+  border: 1px solid #5a5a5a;
+  border-radius: 4px;
+  box-sizing: border-box;
+  max-width: 180px; /* Limit width to prevent overflow */
+}
+
+.grid-item input::placeholder {
+  color: #cccccc;
+}
+
+.grid-item button {
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: #4a4a4a; /* Charcoal to match separators */
+  color: #faf0e6; /* Warm white */
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.grid-item button:hover {
+  background-color: #5a5a5a; /* Slightly lighter on hover */
+}
+
+.output {
+  margin-top: 0.5rem;
+  color: #faf0e6; /* Warm white */
+}
+
+img {
+  max-width: 100%;
+  height: 170px; /* Fixed height for cat images */
+  object-fit: cover; /* Maintain aspect ratio while filling space */
+  border-radius: 5px;
+  margin-top: 0.5rem;
+}
+
+/* Desktop button positioning */
+@media (min-width: 1201px) {
+  .grid-item {
+    position: relative;
+    padding-bottom: 4rem; /* Space for anchored button */
+  }
+
+  .grid-item button {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    margin-bottom: 0;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .grid-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: transparent;
+  }
+
+  .grid-row::after,
+  .grid-row::before,
+  .grid-row .grid-item:nth-child(3)::after {
+    display: none;
+  }
+
+  .grid-item {
+    background-color: #3a3a3a; /* Same as row background */
+    border-radius: 12px; /* Same corner radius */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+  }
+  .grid-item button {
+    margin-top: 10px;
+  }
+  img {
+    height: auto; /* Allow images to scale with width */
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-row {
+    gap: 0.75rem;
+  }
+
+  .grid-item {
+    padding: 0.75rem;
+  }
+
+  body {
+    padding: 1rem;
+  }
+}

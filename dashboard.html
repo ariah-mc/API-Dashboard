@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Dashboard Project</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1 class="main-title">JavaScript API Dashboard</h1>
+    <div class="grid-container">
+      <div class="grid-row">
+        <section class="grid-item" id="cat-api">
+          <h2>🐱 Random Cat</h2>
+          <img id="cat-picture" alt="Random Cat" class="output" />
+          <button onclick="fetchCatPicture()">Get Cat</button>
+        </section>
+
+        <section class="grid-item" id="joke-api">
+          <h2>🤣 Random Joke</h2>
+          <p class="output" id="joke"></p>
+          <button onclick="fetchJoke()">Get Joke</button>
+        </section>
+
+        <section class="grid-item" id="weather-api">
+          <h2>☀️ Weather Info</h2>
+          <input type="text" id="zip-code" placeholder="Enter US Zip Code" />
+          <p class="output" id="weather"></p>
+          <button onclick="fetchWeather()">Get Weather</button>
+        </section>
+
+        <section class="grid-item" id="currency-api">
+          <h2>💱 Currency Rates</h2>
+          <p class="output" id="exchange-rates"></p>
+          <button onclick="fetchExchangeRates()">Get Rates</button>
+        </section>
+      </div>
+
+      <div class="grid-row">
+        <section class="grid-item" id="movies-api">
+          <h2>🎮 Trending Movies</h2>
+          <p class="output" id="top-movies"></p>
+          <button onclick="fetchTopMovies()">Get Movies</button>
+        </section>
+        
+        <section class="grid-item" id="news-api">
+          <h2>📰 News Headlines</h2>
+          <p class="output" id="news"></p>
+          <button onclick="fetchNews()">Get News</button>
+        </section>
+
+        <section class="grid-item" id="stock-api">
+          <h2>📈 Stock Market</h2>
+          <p class="output" id="stock-market"></p>
+          <button onclick="fetchStockMarket()">Get Stock</button>
+        </section>
+
+        <section class="grid-item" id="flight-api">
+          <h2>✈️ Flight Tracker</h2>
+          <p class="output" id="flight-tracker"></p>
+          <button onclick="fetchFlightTracker()">Get Flights</button>
+        </section>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
